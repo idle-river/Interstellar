@@ -110,6 +110,9 @@ async function startNodeServer() {
 
   wisp.options.allow_loopback_ips = false;
   wisp.options.allow_private_ips = false;
+  // Default "verbatim" returns AAAA records first on many systems; hosts without a
+  // working IPv6 route then fail every stream with ECONNREFUSED.
+  wisp.options.dns_result_order = "ipv4first";
 
   wisp.options.hostname_blacklist = blockedSiteMatchers.length ? blockedSiteMatchers : null;
 
@@ -345,8 +348,9 @@ async function workersFetch(request, env) {
   return withWorkerCacheHeaders(response, pathname);
 }
 
-export default {
-  fetch: (request, env) => workersFetch(request, env),
-};
+// Only expose the Workers handler on Workers: Bun auto-serves any entrypoint whose
+// default export has a `fetch` method, which would start a broken second server
+// (no env.ASSETS) alongside the Node server.
+export default IS_WORKERS ? { fetch: (request, env) => workersFetch(request, env) } : {};
 
 if (!IS_WORKERS) await startNodeServer();
