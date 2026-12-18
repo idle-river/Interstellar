@@ -45,11 +45,11 @@
 6. Expand **Environment variables**, click **Add environment variables**, and select **Add key/value pairs**.
 7. Configure your Wisp servers using the environment variables below.
 
-   | Variable | Description |
-   | --- | --- |
-   | `WISP_URL` | Uses the specified Wisp server, overriding the preferred and fallback lists. |
-   | `WISP_PREFERRED` | A comma-separated list of preferred Wisp servers. These are attempted first. |
-   | `WISP_FALLBACK` | A comma-separated list of backup Wisp servers, used when the preferred servers are unavailable. |
+   | Variable         | Description                                                                                     |
+   | ---------------- | ----------------------------------------------------------------------------------------------- |
+   | `WISP_URL`       | Uses the specified Wisp server, overriding the preferred and fallback lists.                    |
+   | `WISP_PREFERRED` | A comma-separated list of preferred Wisp servers. These are attempted first.                    |
+   | `WISP_FALLBACK`  | A comma-separated list of backup Wisp servers, used when the preferred servers are unavailable. |
 
    **Example configuration:**
 
@@ -75,7 +75,6 @@ Once deployment is complete, Netlify will provide a public URL for your Interste
 2. For PNPM: Run either `config=true pnpm start` or `$env:config=true; pnpm start`, depending on your server.
 3. For Bun: Run either `config=true bun start` or `$env:config=true; bun start` if you prefer Bun.
 4. For NPM: Run either `config=true npm start` or `$env:config=true; npm start` if you prefer NPM.
-
 
 ### Server Deployment
 
@@ -150,9 +149,11 @@ As of January 1st, 2024, Replit is [no longer free](https://blog.replit.com/host
 2. Click "Code" (green button) and then "Create Codespace on main."
 3. In the terminal at the bottom, paste `pnpm i && pnpm start`.
 4. Respond to the application popup by clicking "Make public."
+
 > [!IMPORTANT]
 > Make sure you click the "Make public." button, or the proxy won't function properly.<br>
 > If you get a Range Error, go back and make sure you clicked Make public!
+
 5. Access the deployed website from the ports tab.
 6. For subsequent uses in the same codespace, just run `pnpm start`
 
@@ -172,9 +173,3 @@ If you encounter problems, open an issue on GitHub, and we'll address it promptl
 
 > [!TIP]
 > If you're having trouble, don't hesitate to reach out to us on [Discord](https://discord.gg/interstellar) for personalized support.
-
-# Credits
-
-A huge thanks goes out to all of the people who have contributed to Interstellar.
-
-[![Contributors](https://contrib.rocks/image?repo=UseInterstellar/Interstellar)](https://github.com/UseInterstellar/Interstellar/graphs/contributors)

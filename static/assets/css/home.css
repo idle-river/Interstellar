@@ -109,3 +109,24 @@ input:focus {
       transform: translateY(0);
    }
 }
+
+.home-credits {
+   position: fixed;
+   bottom: 10px;
+   left: 50%;
+   transform: translateX(-50%);
+   font-family: "Inter", sans-serif;
+   font-size: 12px;
+   color: var(--text-muted);
+   opacity: 0.7;
+   pointer-events: auto;
+}
+
+.home-credits a {
+   color: inherit;
+   text-decoration: underline;
+}
+
+.home-credits a:hover {
+   color: var(--text);
+}
